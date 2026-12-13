@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ SGS · Grupo HMSV</title>
+<style>
+  :root{
+    --morado:#9D68D9; --morado-d:#6E3FB3; --morado-l:#EFE6FA;
+    --jade:#25B398; --jade-d:#178A75; --jade-l:#E3F6F1;
+    --crema:#FFFAE2; --gris:#F5F5F5; --oro:#D9A834; --oro-l:#FBF1D6;
+    --tinta:#2B2540; --tinta-2:#5C5670; --linea:#E6E2EE;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:#2B2540;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--tinta);line-height:1.5}
+
+  /* ---------- cabecera ---------- */
+  header{background:radial-gradient(900px 500px at 90% 0%,rgba(157,104,217,.22) 0%,transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(37,179,152,.25) 0%,transparent 55%),linear-gradient(135deg,#FFFFFF 0%,#FFFAE2 100%);color:var(--tinta);padding:36px 24px 120px;border-bottom:1px solid var(--linea)}
+  .wrap{max-width:980px;margin:0 auto}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:16px;font-size:12px;font-weight:700;letter-spacing:2px}
+  .brand .logo{height:44px;width:auto;color:#2E2E2E}
+  .brand span{border-left:1.5px solid rgba(43,37,64,.2);padding-left:16px;color:var(--tinta-2)}
+  .top a{color:#fff;text-decoration:none;font-size:13px;font-weight:600;background:var(--tinta);border:1px solid var(--tinta);padding:8px 14px;border-radius:999px;transition:.2s}
+  .top a:hover{background:var(--jade-d);border-color:var(--jade-d)}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--jade-d);margin:44px 0 12px}
+  .kicker::before{content:"";width:28px;height:3px;background:var(--jade);border-radius:2px}
+  h1{font-size:46px;font-weight:700;letter-spacing:-.5px;line-height:1.08;max-width:720px}
+  .sub{color:var(--tinta-2);font-size:18px;margin-top:12px;max-width:680px}
+
+  /* ---------- buscador ---------- */
+  .search{max-width:980px;margin:-64px auto 0;padding:0 24px;position:relative;z-index:2}
+  .box{background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:18px 20px}
+  .field{display:flex;align-items:center;gap:12px;background:var(--gris);border-radius:12px;padding:12px 16px;border:1.5px solid transparent;transition:.2s}
+  .field:focus-within{border-color:var(--morado);background:#fff}
+  .field svg{width:20px;height:20px;color:var(--morado-d);flex:none}
+  .field input{flex:1;border:none;background:transparent;font:inherit;font-size:16px;color:var(--tinta);outline:none}
+  .field button{border:none;background:transparent;color:var(--tinta-2);cursor:pointer;font:inherit;font-size:13px;font-weight:600;display:none}
+  .field button.show{display:block}
+  .cats{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .cat{border:1.5px solid var(--linea);background:#fff;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;color:var(--tinta-2);transition:.2s;font-family:inherit;display:inline-flex;align-items:center;gap:6px}
+  .cat i{width:8px;height:8px;border-radius:50%;background:var(--c);display:inline-block}
+  .cat:hover{border-color:var(--morado)}
+  .cat.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+
+  /* ---------- lista ---------- */
+  main{max-width:980px;margin:0 auto;padding:28px 24px 60px}
+  .meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;font-size:13px;color:rgba(255,255,255,.7);font-weight:600}
+  .meta b{color:#fff;font-size:15px}
+  .group{margin-top:26px}
+  .group h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--hc,var(--c));display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .group h2::after{content:"";flex:1;height:1.5px;background:rgba(255,255,255,.15)}
+  .q{background:#fff;border-radius:14px;margin-bottom:10px;border-left:5px solid var(--c);box-shadow:0 6px 18px rgba(0,0,0,.18);overflow:hidden;transition:box-shadow .2s,transform .2s}
+  .q:hover{box-shadow:0 14px 32px rgba(0,0,0,.28);transform:translateX(3px)}
+  .q button{width:100%;text-align:left;border:none;background:transparent;font:inherit;cursor:pointer;padding:16px 18px;display:flex;align-items:center;gap:14px;color:var(--tinta)}
+  .q button b{font-size:16px;font-weight:600;flex:1;line-height:1.3}
+  .q button .ic{width:28px;height:28px;border-radius:50%;background:var(--gris);display:flex;align-items:center;justify-content:center;flex:none;transition:.3s}
+  .q button .ic svg{width:16px;height:16px;color:var(--morado-d)}
+  .q.open button .ic{background:var(--morado);transform:rotate(45deg)}
+  .q.open button .ic svg{color:#fff}
+  .a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.2,.8,.2,1)}
+  .a .in{padding:0 18px 18px 60px;color:var(--tinta-2);font-size:15px}
+  .a p+p{margin-top:8px}
+  .a ul{margin:8px 0 0 18px}
+  .a li{margin:3px 0}
+  .a code{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;background:var(--gris);padding:1px 6px;border-radius:5px;color:var(--morado-d);font-weight:700}
+  .a .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--morado-l);color:var(--morado-d);margin-right:4px;letter-spacing:.3px}
+  mark{background:var(--oro-l);color:inherit;border-radius:3px;padding:0 2px}
+  .empty{display:none;background:rgba(255,255,255,.06);color:rgba(255,255,255,.75);border-radius:14px;padding:40px;text-align:center;color:var(--tinta-2);box-shadow:0 6px 18px rgba(43,37,64,.05)}
+  .empty b{display:block;color:#fff;font-size:18px;margin-bottom:6px}
+  .note{margin-top:30px;background:rgba(255,250,226,.08);border:1px solid rgba(255,250,226,.2);border-radius:14px;padding:14px 18px;font-size:13px;color:rgba(255,255,255,.75);display:flex;gap:10px;align-items:flex-start}
+  .note svg{width:20px;height:20px;color:var(--oro);flex:none;margin-top:1px}
+  footer{text-align:center;font-size:12px;color:rgba(255,255,255,.5);padding:0 24px 40px;letter-spacing:.5px}
+  @media (max-width:640px){h1{font-size:32px}header{padding-bottom:100px}.a .in{padding-left:18px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><svg class="logo" viewBox="0 0 196 80" xmlns="http://www.w3.org/2000/svg" aria-label="Grupo HMSV"><g transform="translate(6,8) scale(0.68)"><g fill="none" stroke="#E2B33A" stroke-width="9" stroke-linejoin="miter" stroke-miterlimit="6" stroke-linecap="butt"><path d="M17 25 L37 42 L46 12"/><path d="M17 69 L37 52 L46 82"/></g><polygon fill="#E2B33A" points="7,53 16,42 28,42 28,53"/></g><text x="52" y="24" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="14" font-weight="500" fill="currentColor" opacity=".85">Grupo</text><text x="48" y="64" font-family="Segoe UI,Arial,Helvetica,sans-serif" font-size="44" font-weight="400" letter-spacing="-1" fill="currentColor">HMSV</text><text x="176" y="66" font-family="Segoe UI,Arial,sans-serif" font-size="10" fill="currentColor" opacity=".8">®</text></svg><span>SGS · SYCC</span></div>
+      <a href="https://sgs-hsmv.github.io/sgs-presentaci-n/" target="_blank" rel="noopener">Ver la presentación del SGS →</a>
+    </div>
+    <div class="kicker">Sistema de Gestión Social</div>
+    <h1>Preguntas frecuentes</h1>
+    <p class="sub">Respuestas breves sobre qué es el SGS, cómo se registra la información y cuáles son las reglas principales de gestión en las tres unidades.</p>
+  </div>
+</header>
+
+<div class="search">
+  <div class="box">
+    <div class="field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Busca una pregunta: compromiso, legajo, queja, presupuesto…" autocomplete="off">
+      <button id="clear" type="button">Limpiar</button>
+    </div>
+    <div class="cats" id="cats"></div>
+  </div>
+</div>
+
+<main>
+  <div class="meta"><div><b>FAQ SGS</b> · <span id="count"></span></div><div id="catName"></div></div>
+  <div id="list"></div>
+  <div class="empty" id="empty"><b>Sin resultados</b>Prueba con otra palabra o cambia de categoría.</div>
+  <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><div>Este FAQ resume el Manual del Sistema de Gestión Social (MA-GGS-001) y sus procedimientos. Ante cualquier diferencia, prevalecen los documentos controlados vigentes publicados en el sitio SGS.</div></div>
+</main>
+<footer>Gerencia de Gestión Social · Grupo HMSV · SYCC</footer>
+
+<script>
+const CATS = {
+  general:{l:'General',c:'#9D68D9'},
+  registro:{l:'Registro y trazabilidad',c:'#6E3FB3'},
+  componentes:{l:'Componentes',c:'#25B398'},
+  casos:{l:'Relacionamiento y casos',c:'#D9A834'},
+  inversion:{l:'Inversión social',c:'#178A75'},
+  oportunidades:{l:'Oportunidades locales',c:'#B8862B'},
+  negociaciones:{l:'Negociaciones',c:'#7A6A9E'},
+  reporte:{l:'Monitoreo y reporte',c:'#5C5670'}
+};
+const HC={general:'#C9A8F0',registro:'#B894E8',componentes:'#5FD6BE',casos:'#F0C65A',inversion:'#4FCBB0',oportunidades:'#E3B55A',negociaciones:'#B9ACD9',reporte:'#CFC8E0'};
+const FAQ = [
+  /* ---------- General ---------- */
+  {c:'general', q:'¿Qué es el Sistema de Gestión Social (SGS)?',
+   a:`<p>Es el marco que ordena cómo las tres unidades gestionan su relación con el entorno social: define los procedimientos, los registros donde se documenta cada hecho relevante y el tablero que convierte esa información en indicadores para la gerencia.</p><p>Su regla central es que cada hecho se registre <b>una sola vez, en un repositorio conocido y bajo un código único</b>, de modo que la trazabilidad no dependa de archivos individuales ni de la memoria de las personas.</p>`},
+  {c:'general', q:'¿Cuáles son los objetivos del SGS?',
+   a:`<p>El sistema funciona como un ciclo de tres objetivos:</p><ul><li><b>Anticipar:</b> comprender el entorno, identificar actores, reconocer riesgos y oportunidades, y preparar a tiempo las condiciones internas.</li><li><b>Actuar:</b> ejecutar de forma sistemática y oportuna las acciones de gestión social: atención de quejas y reclamos, cumplimiento de compromisos, inversión social, oportunidades locales y negociaciones.</li><li><b>Demostrar:</b> que cada acción relevante cuente con evidencia documentada, trazabilidad y registro verificable, para sustentar el cumplimiento y alimentar la reportería gerencial.</li></ul>`},
+  {c:'general', q:'¿A qué unidades y a quiénes aplica?',
+   a:`<p>Aplica a <b>UM Barreno</b> (Compañía Minera Sol de los Andes S.A.C.), <b>Proyecto Qoya Pampa</b> (antes Proyecto Wasi; adopta el nombre Qoya Pampa en 2026) y <b>Proyecto Don Eloy</b>. Los procedimientos, códigos y formatos son los mismos en las tres; solo cambian el alcance y la marca de cada documento.</p><p>Obliga a los equipos de Gestión Social de cada unidad y a la Gerencia Corporativa de Gestión Social, y alcanza a las demás áreas y contratistas en lo que les corresponde (inducción, reporte de señales del entorno, participación en procesos de empleo y compras locales).</p>`},
+  {c:'general', q:'¿Qué principios rigen el sistema?',
+   a:`<ul><li><b>Trazabilidad:</b> toda actividad relevante tiene un registro codificado, verificable y recuperable.</li><li><b>Homogeneidad:</b> las tres unidades aplican procedimientos, criterios y formatos comunes.</li><li><b>Preservar y extender:</b> las matrices y bases que ya tenían los equipos son la base del sistema; el SGS las ordena e integra, no las reemplaza.</li><li><b>Alineamiento interno:</b> la gestión social requiere la participación informada de toda la organización, no solo del área que la lidera.</li><li><b>Registro único e integración:</b> cada dato se carga una vez y se relaciona en Power BI mediante una clave común, sin copiar información entre archivos.</li></ul>`},
+  {c:'general', q:'¿Cuál es el documento marco y cómo se relacionan los procedimientos y registros?',
+   a:`<p>El Manual del Sistema de Gestión Social (<code>MA-GGS-001</code>) es el documento marco. Todos los procedimientos (<code>PR-GGS</code>) y registros (<code>RG-GGS</code>) se subordinan a él y adoptan su codificación.</p><p>Cada componente tiene uno o más procedimientos, y cada procedimiento genera un registro principal con el mismo número: por ejemplo, <code>PR-GGS-004B</code> (Consultas, Quejas y Reclamos) se registra en <code>RG-GGS-004B</code>.</p>`},
+  {c:'general', q:'¿Cómo accedo al sistema?',
+   a:`<p>Por la portada del sitio SGS en SharePoint, con la cuenta de tu unidad. Desde ahí se abren las apps, los accesos rápidos a los registros de la unidad, los documentos del SGS y el tablero Power BI.</p><p>Como las cuentas son compartidas por equipo, al abrir cada app se elige <b>quién está registrando</b>; ese nombre queda como responsable y como «Actualizado por» en cada registro. Si cambia la persona en la misma computadora, se usa el botón <b>Cambiar</b> del encabezado.</p>`},
+
+  /* ---------- Registro y trazabilidad ---------- */
+  {c:'registro', q:'¿Cómo se lee un código de documento del SGS?',
+   a:`<p>Tiene cuatro partes: <code>PR-GGS-004B</code> = tipo (<b>MA</b> manual · <b>PR</b> procedimiento · <b>RG</b> registro) · <b>GGS</b> (Gerencia de Gestión Social) · número del componente (001 a 007) · sufijo A, B o C cuando el componente tiene varios procedimientos.</p><p>Los componentes van del 1 al 7 sin saltos; no se reservan códigos vacíos.</p>`},
+  {c:'registro', q:'¿Cómo se codifican los casos y registros individuales?',
+   a:`<p>Cada caso antepone la sigla de la unidad y, según el registro, el año y un correlativo. Ejemplos: <code>QOY-2026-141</code> (actividad del Tracker), <code>CS-BAR-012</code> (compromiso social), <code>CARTA_M-BAR-2026-005</code> (carta emitida, cuyo número impreso es <code>N.° 005-2026-GS-BAR</code>).</p><p>Siglas: <b>BAR</b> UM Barreno · <b>QOY</b> Proyecto Qoya Pampa · <b>DEL</b> Proyecto Don Eloy. Los códigos los asigna el sistema; nadie numera a mano.</p>`},
+  {c:'registro', q:'¿Qué es el legajo digital y cómo subo una evidencia?',
+   a:`<p>Es la biblioteca <b>Evidencias SGS</b> donde queda todo documento o evidencia del sistema, ordenada por <code>Unidad / Registro / Código</code>. Desde cada app se sube el archivo con el botón de carga y un flujo lo archiva automáticamente en la carpeta que le corresponde; la lupa de cada fila abre esa carpeta para consultarla.</p><p>Regla: en ninguna app se pegan enlaces; toda evidencia se carga como archivo. El legajo es <b>obligatorio</b> en Gestión Documentaria (003B) y en Quejas y Reclamos (004B): no se puede guardar o cerrar sin archivo. En Tracker, Interacciones, Actores y Riesgos es opcional, aunque esperado.</p>`},
+  {c:'registro', q:'¿Puedo ver o editar registros de otra unidad?',
+   a:`<p>No. Cada cuenta de unidad registra y consulta únicamente lo de su unidad: las listas, las carpetas del legajo y el tablero están protegidos por unidad. Solo la cuenta corporativa y la Gerencia Corporativa de Gestión Social ven el sistema completo, en modo de consulta.</p>`},
+  {c:'registro', q:'Si el equipo usa una cuenta compartida, ¿cómo se sabe quién registró cada dato?',
+   a:`<p>Al abrir cualquier app se declara quién está registrando; ese nombre proviene del roster <b>Usuarios SGS</b> y queda grabado como responsable y en la columna «Actualizado por» de cada registro. El roster lo administra la Gerencia Corporativa; los equipos solo lo consultan.</p>`},
+  {c:'registro', q:'¿Qué pasa con lo que no se registró a tiempo?',
+   a:`<p>Para efectos del sistema, <b>lo que no está registrado no constituye evidencia formal de gestión</b>. Si un hecho quedó fuera, se registra en cuanto se detecta, con su fecha real de ocurrencia (no la de carga) y su evidencia en el legajo; el tablero toma siempre la fecha del hecho.</p>`},
+
+  /* ---------- Componentes ---------- */
+  {c:'componentes', q:'¿Cuáles son los siete componentes del SGS?',
+   a:`<ol style="margin-left:18px"><li><b>Planeamiento de la Gestión Social</b> — PR-GGS-001 · Tracker SGS</li><li><b>Gestión Financiera</b> — PR-GGS-002 · Budget y Forecast</li><li><b>Relacionamiento, Comunicación y Participación Ciudadana</b> — 003A Interacciones · 003B Gestión Documentaria · 003C Actores Sociales</li><li><b>Gestión de Riesgos Sociales</b> — 004A Riesgos · 004B Consultas, Quejas y Reclamos</li><li><b>Inversión Social</b> — 005A Compromisos · 005B Donaciones · 005C Proyectos Sociales</li><li><b>Oportunidades Locales</b> — 006A Empleo Local · 006B Compras Locales</li><li><b>Acceso a Recursos</b> — PR-GGS-007 Negociaciones Sociales</li></ol><p>En total, 13 procedimientos y 13 registros.</p>`},
+  {c:'componentes', q:'¿Qué es el Tracker SGS y cómo se estructura el plan?',
+   a:`<p>Es el registro del Plan de Gestión Social de cada unidad (<code>RG-GGS-001</code>) y, a la vez, el repositorio transversal donde confluye el avance del sistema. El plan puede ser anual, semestral o multianual y se organiza en tres niveles: <b>Objetivo → Actividad → Subactividad</b>.</p><p>El peso de avance se asigna solo a nivel de subactividad; el estado de la actividad se calcula automáticamente a partir de sus subactividades.</p>`},
+  {c:'componentes', q:'¿Quién aprueba el plan y qué se puede modificar después?',
+   a:`<p>El plan se envía por correo al <b>líder de Gestión Social de la unidad</b>, que lo aprueba o lo devuelve. Mientras no haya respuesta, las actividades y subactividades pueden editarse. Una vez aprobado, solo se actualiza el cumplimiento de las subactividades y se cargan evidencias; cualquier cambio de fondo requiere una nueva aprobación.</p>`},
+  {c:'componentes', q:'¿Cómo se relaciona el plan con el presupuesto?',
+   a:`<p>Con el plan aprobado, el presupuesto (<code>RG-GGS-002</code>) se construye sobre sus actividades: cada línea de budget se vincula a una actividad y a una partida presupuestal (<code>GS-01</code> a <code>GS-07</code>, una por componente). Los costos transversales o administrativos que no corresponden a una actividad van en un bloque aparte, agrupado por partida.</p><p>Lo presupuestado para cumplir compromisos del año nace desde la app de Compromisos y cae en la partida <code>GS-05A</code>.</p>`},
+  {c:'componentes', q:'¿Cómo se registra la ejecución y quién aprueba el presupuesto?',
+   a:`<p>El presupuesto se aprueba por unidad y año, no línea por línea, y la aprobación la da la <b>Gerencia Corporativa</b> por correo. La ejecución se registra como un monto devengado por mes y por línea; el mes anterior puede corregirse hasta el día 10 y luego queda cerrado. El saldo es budget menos devengado.</p><p>Las reasignaciones entre líneas se solicitan desde la app y siguen un flujo de aprobación por correo; si se rechazan, la solicitud se cierra y el solicitante recibe aviso. La Programación Financiera Trimestral se exporta a Excel desde la misma app.</p>`},
+  {c:'componentes', q:'¿Qué estados tienen las actividades y qué significa «Retrasada»?',
+   a:`<p>Los estados se calculan automáticamente: <b>No iniciada</b>, <b>En curso</b>, <b>Retrasada</b> y <b>Completada</b>. Una tarea pasa a <b>Retrasada</b> cuando venció su fecha de fin sin ejecutarse, o cuando pasó su fecha de inicio sin empezar. Un flujo programado revisa diariamente los vencidos.</p><p>La misma regla aplica a las medidas de control de riesgos (004A), a las acciones por actor (003C) y a los plazos de casos y documentos (004B y 003B).</p>`},
+
+  /* ---------- Relacionamiento y casos ---------- */
+  {c:'casos', q:'¿Qué se registra en Interacciones (003A)?',
+   a:`<p>Toda reunión, visita, asamblea o mecanismo de participación ciudadana con comunidades y actores, y también las acciones de comunicación. El procedimiento distingue dos flujos: <b>relacionamiento y participación ciudadana</b> (con mecanismos según la etapa del instrumento ambiental) y <b>comunicación</b>.</p><p>Una interacción puede involucrar a varios actores a la vez (registro multiactor), y en ella se consignan participantes, temas, señales del entorno, acuerdos y evidencias.</p>`},
+  {c:'casos', q:'¿Cuándo se levanta un acta y qué pasa con los acuerdos?',
+   a:`<p>Se levanta acta en toda reunión de la que surja al menos un acuerdo, sea cual sea el mecanismo, usando el modelo del Anexo 4 del PR-GGS-003A (también disponible como formato A4 para campo).</p><p>Cada acuerdo se clasifica: si es un <b>compromiso tangible</b>, se registra en Compromisos (<code>RG-GGS-005A</code>) dentro de cinco días hábiles; si es un <b>acuerdo procedimental</b>, pasa como tarea al Tracker.</p>`},
+  {c:'casos', q:'¿Cómo se gestionan las cartas y oficios (003B)?',
+   a:`<p>Todo documento recibido o emitido se registra en Gestión Documentaria con su archivo en el legajo (obligatorio). Los recibidos siguen los estados <b>Recepcionada → Derivada → Atendida</b> y los emitidos <b>Remitida</b> o <b>Rechazada</b>. Los recibidos se registran en cortes los lunes, miércoles y viernes; los críticos o con plazo legal, el mismo día.</p><p>Las cartas emitidas llevan un número correlativo por unidad y año, con el formato <code>N.° 005-2026-GS-BAR</code>, que la app genera y permite copiar para imprimirlo en la carta.</p>`},
+  {c:'casos', q:'¿Para qué sirve el mapa de actores (003C)?',
+   a:`<p>Identifica y caracteriza a los actores sociales del área de influencia (autoridades, organizaciones, líderes, instituciones), su posición frente al proyecto y su nivel de influencia, y define un plan de acción por actor priorizado. Las valoraciones conservan fecha e historial para ver tendencias, y las acciones se integran al Tracker para no duplicar registros.</p><p>Alimenta el análisis de riesgos, la temperatura social y el calendario de relacionamiento.</p>`},
+  {c:'casos', q:'¿Cómo funcionan los riesgos sociales y la temperatura social (004A)?',
+   a:`<p>Cada riesgo se identifica, se evalúa (probabilidad e impacto) y recibe medidas de control con responsable y fecha. La evaluación vigente es la de <b>fecha más reciente</b>, porque es válido registrar evaluaciones con fecha pasada para regularizar.</p><p>La <b>temperatura social</b> se registra semanalmente por unidad. Los riesgos altos o críticos y las <b>alertas tempranas</b> se comunican a la Gerencia Corporativa de Gestión Social (el registro de una alerta temprana envía un aviso automático a la cuenta corporativa).</p>`},
+  {c:'casos', q:'¿Cómo se atiende una consulta, queja o reclamo (004B)?',
+   a:`<p>Se recibe por cualquier canal formal, se registra en la app con acuse el mismo día, se clasifica por tipo y prioridad (que define el plazo de atención) y se gestiona hasta el cierre con expediente completo en el legajo. Las consultas y solicitudes se atienden, pero no cuentan en los indicadores de quejas y reclamos.</p><p>Si la respuesta implica una <b>compensación</b>, esta se aprueba por correo por la Gerencia Corporativa; si se rechaza, el caso sigue abierto para replantear la propuesta. La carta de respuesta formal se emite y numera a través de Gestión Documentaria (003B), y los acuerdos de resolución se registran como compromisos en 005A.</p>`},
+  {c:'casos', q:'¿Qué hago si no puedo registrar una queja en el sistema en ese momento?',
+   a:`<p>Se usa el <b>formato físico</b> de Quejas y Reclamos (una página A4 con fecha, título, nombre y cargo de quien presenta, y descripción) y luego se transcribe al registro digital, adjuntando el formato escaneado en el legajo. Un caso recibido <b>verbalmente</b> puede darse de alta sin archivo; la exigencia del legajo corre recién al cerrarlo. Por cualquier otro canal, el alta no se completa sin archivo.</p>`},
+
+  /* ---------- Inversión social ---------- */
+  {c:'inversion', q:'¿Qué es un compromiso social y cómo se registra (005A)?',
+   a:`<p>Es una obligación asumida por la empresa con una comunidad o actor, ya sea <b>obligatoria</b> (derivada del instrumento de gestión ambiental) o <b>voluntaria</b> (acuerdos de relacionamiento, resolución de casos, convenios). Solo el líder de Gestión Social de la unidad o la Gerencia Corporativa pueden asumir compromisos nuevos.</p><p>Se registra en la app de Compromisos con código por unidad (<code>CS-BAR-###</code>, <code>CS-QOY-###</code>, <code>CS-DEL-###</code>), fuente, beneficiario, alcance, vigencia y legajo de inscripción. Como los compromisos son multianuales, primero se inscribe el compromiso y luego se planifica su cumplimiento año por año.</p>`},
+  {c:'inversion', q:'¿Qué es el plan de cumplimiento anual de compromisos?',
+   a:`<p>Es la programación, para cada año, de los compromisos vigentes de la unidad: meta física y ejecución física mes a mes, monto programado en soles por mes y devengado mensual traído automáticamente del presupuesto (solo lectura). Lo aprueba primero el <b>líder de la unidad</b> y después el presupuesto de la unidad va a la Gerencia Corporativa.</p><p>Las evidencias de cumplimiento se suben al legajo del compromiso; la ejecución económica se calcula desde el Budget, no se tipea.</p>`},
+  {c:'inversion', q:'¿Cómo se gestionan las donaciones (005B)?',
+   a:`<p>Las solicitudes de donación o apoyo se registran en la matriz de la unidad (libro Excel por unidad, <code>RG-GGS-005B</code>). El beneficiario debe ser <b>colectivo</b>; la debida diligencia la realiza Cumplimiento, y el análisis de la figura legal y la deducibilidad lo hace la Gerencia de Contabilidad.</p><p>El estado se lleva manualmente con una lista cerrada (Registrado, En evaluación, Aprobado, En ejecución, Ejecutado, Cerrado, Denegado, entre otros) y la entrega se documenta con el acta de entrega y recepción corporativa.</p>`},
+  {c:'inversion', q:'¿Qué proyectos van en Proyectos Sociales (005C)?',
+   a:`<p>Solo los proyectos <b>aprobados o comprometidos</b>; no se registran ideas ni propuestas en evaluación. La elegibilidad la decide la Gerencia Corporativa de Gestión Social y, para proyectos mayores, participa Evaluación de Proyectos ante el Comité de Proyectos.</p><p>Todo proyecto nace de un compromiso o se convierte en uno, por lo que queda vinculado a su código en 005A y su avance se sigue por hitos en el libro de la unidad.</p>`},
+
+  /* ---------- Oportunidades locales ---------- */
+  {c:'oportunidades', q:'¿Cómo se gestiona el empleo local (006A)?',
+   a:`<p>Un modelo mixto: el <b>requerimiento de personal</b> (FRP) se registra en la app y requiere aprobación previa de Recursos Humanos; la base de datos de mano de obra local (<b>BDMOL</b>), las convocatorias, postulaciones y contrataciones se llevan en el libro Excel de la unidad.</p><p>Para mano de obra no calificada permanente o rotatoria existe una vía sin convocatoria: la <b>lista de interesados remitida por la comunidad</b>, en el orden convenido con ella. Recursos Humanos o el reclutador tercero custodian los datos personales, verifican requisitos y documentan los resultados, que se comunican también a las autoridades comunales.</p>`},
+  {c:'oportunidades', q:'¿Qué evidencia acredita que una persona pertenece al área de influencia?',
+   a:`<p>La <b>constancia de comunero</b> emitida por la comunidad. Para cónyuges, el acta de matrimonio o de convivencia más la constancia del titular; para hijos, la partida de nacimiento más la constancia del titular. Las verificaciones preempleo se adelantan antes de documentar resultados, y cualquier reclamo del proceso se canaliza por el Comité de Respeto.</p>`},
+  {c:'oportunidades', q:'¿Cómo funcionan las compras locales (006B)?',
+   a:`<p>Las comunidades remiten la relación de empresas locales y Gestión Social la registra en la matriz de la unidad; el contacto comercial es por llamada directa, sin convocatorias de servicios. Las etapas comerciales (cotización, evaluación, contrato) las conduce <b>Logística</b> bajo el procedimiento corporativo de compras, y Gestión Social participa en el monitoreo del desempeño del proveedor.</p>`},
+
+  /* ---------- Negociaciones ---------- */
+  {c:'negociaciones', q:'¿Cuándo se abre una negociación social (007)?',
+   a:`<p>Cuando la operación necesita acceso a tierras, agua, servidumbres u otros recursos, y la necesidad técnica ha sido definida con el Área Legal. También se abre desde Compromisos (005A) cuando hay incumplimientos o convenios en renegociación.</p>`},
+  {c:'negociaciones', q:'¿Cómo se documenta una negociación?',
+   a:`<p>Cada negociación se registra en el libro de la unidad (<code>RG-GGS-007</code>) con su código, contraparte, objeto y etapa. Las <b>propuestas formales se envían por carta</b> (emitida y numerada en 003B), los acuerdos preliminares se recogen en <b>actas de pre-acuerdo</b> adjuntas al registro, y el cierre es el convenio o contrato con Legal. Los compromisos que nacen del convenio se inscriben en 005A para su seguimiento.</p>`},
+
+  /* ---------- Monitoreo y reporte ---------- */
+  {c:'reporte', q:'¿Qué muestra el tablero Power BI y quién puede verlo?',
+   a:`<p>Un único modelo conectado a todas las listas y libros del SGS, con una página de resumen ejecutivo y una página por procedimiento (plan, presupuesto, relacionamiento, documentos, actores, riesgos y temperatura, quejas y reclamos, compromisos, donaciones, proyectos, empleo y compras locales, negociaciones y territorio).</p><p>Cada cuenta de unidad ve solo su unidad; la Gerencia Corporativa ve la vista consolidada de las tres. Los datos se actualizan automáticamente dos veces al día desde los registros oficiales; no hay consolidación manual.</p>`},
+  {c:'reporte', q:'¿Con qué frecuencia se revisa la información?',
+   a:`<ul><li><b>Semanal:</b> temperatura social, casos críticos vencidos y evaluación del equipo de relacionamiento.</li><li><b>Mensual:</b> revisión del líder de la unidad: avance del plan, ejecución presupuestal (cierre dentro de los cinco días hábiles), cobertura de actores, causas recurrentes de quejas y reclamos.</li><li><b>Semestral y anual:</b> revisión del Plan de Gestión Social, reportes de compromisos y cierre anual con lecciones aprendidas que alimentan el ciclo siguiente.</li></ul>`},
+  {c:'reporte', q:'¿Dónde encuentro ayuda para usar las apps?',
+   a:`<p>Cada app tiene un botón <b>?</b> con una guía paso a paso integrada, y en el sitio SGS están las guías rápidas y los videos cortos por app en la biblioteca <b>Ayuda SGS</b>. Las dudas de procedimiento se consultan con el líder de Gestión Social de la unidad; las mejoras al sistema se canalizan a la Gerencia Corporativa, que las incorpora a los procedimientos, las apps y el tablero.</p>`},
+  {c:'reporte', q:'¿Qué es el roster de jornadas?',
+   a:`<p>Es la herramienta administrativa del sitio SGS donde cada integrante programa sus propios tramos de jornada (campo, oficina, descanso, vacaciones, licencia o capacitación). Cada modificación la aprueba el líder de la unidad, que puede corregir los tramos de su equipo, y la app ofrece vistas por periodo y conteos de días por tipo. No forma parte de los 13 registros del SGS.</p>`}
+];
+
+/* ---------- render ---------- */
+const list=document.getElementById('list'), empty=document.getElementById('empty'), count=document.getElementById('count'), catName=document.getElementById('catName'), q=document.getElementById('q'), clearBtn=document.getElementById('clear'), cats=document.getElementById('cats');
+let cat='all', term='';
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const strip=h=>h.replace(/<[^>]+>/g,' ');
+function hl(html,t){
+  if(!t) return html;
+  const re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').split(/\s+/).filter(Boolean).join('|')+')','gi');
+  return html.split(/(<[^>]+>)/g).map(p=>p.startsWith('<')?p:p.replace(re,'<mark>$1</mark>')).join('');
+}
+function render(){
+  const t=norm(term.trim());
+  const words=t.split(/\s+/).filter(Boolean);
+  const items=FAQ.map((f,i)=>({...f,i})).filter(f=>(cat==='all'||f.c===cat)&&(words.length===0||words.every(w=>norm(f.q+' '+strip(f.a)+' '+CATS[f.c].l).includes(w))));
+  list.innerHTML='';
+  let n=0;
+  Object.keys(CATS).forEach(k=>{
+    const g=items.filter(f=>f.c===k); if(!g.length) return;
+    const sec=document.createElement('section'); sec.className='group'; sec.style.setProperty('--c',CATS[k].c); sec.style.setProperty('--hc',HC[k]);
+    sec.innerHTML=`<h2>${CATS[k].l}</h2>`+g.map(f=>`<div class="q" style="--c:${CATS[k].c}"><button type="button" aria-expanded="false"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span><b>${hl(f.q,term.trim())}</b></button><div class="a"><div class="in">${hl(f.a,term.trim())}</div></div></div>`).join('');
+    list.appendChild(sec); n+=g.length;
+  });
+  count.textContent=`${n} de ${FAQ.length} pregunta${FAQ.length===1?'':'s'}`;
+  catName.textContent=cat==='all'?'Todas las categorías':CATS[cat].l;
+  empty.style.display=n?'none':'block';
+  clearBtn.classList.toggle('show',!!term);
+  if(words.length && n<=4) list.querySelectorAll('.q').forEach(toggle);
+}
+function toggle(el){
+  const open=el.classList.toggle('open'); const a=el.querySelector('.a');
+  a.style.maxHeight=open?a.scrollHeight+'px':'0'; el.querySelector('button').setAttribute('aria-expanded',open);
+}
+list.addEventListener('click',e=>{const b=e.target.closest('.q > button'); if(b) toggle(b.parentElement);});
+q.addEventListener('input',()=>{term=q.value; render();});
+clearBtn.onclick=()=>{q.value='';term='';render();q.focus();};
+const all=document.createElement('button'); all.className='cat on'; all.textContent='Todas'; all.onclick=()=>setCat('all'); cats.appendChild(all);
+Object.entries(CATS).forEach(([k,v])=>{const b=document.createElement('button'); b.className='cat'; b.style.setProperty('--c',v.c); b.innerHTML=`<i></i>${v.l}`; b.onclick=()=>setCat(k); b.dataset.k=k; cats.appendChild(b);});
+function setCat(k){cat=k; [...cats.children].forEach(b=>b.classList.toggle('on',(b.dataset.k||'all')===k)); render();}
+render();
+</script>
+</body>
+</html>
